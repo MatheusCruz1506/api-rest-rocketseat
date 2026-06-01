@@ -1,7 +1,6 @@
-import { afterAll, beforeAll, expect, test } from "vitest";
+import { afterAll, beforeAll, beforeEach, expect, test } from "vitest";
 import supertest from "supertest";
 import { app } from "../src/app.js";
-import { beforeEach } from "node:test";
 import { execSync } from "node:child_process";
 
 beforeAll(async () => {
@@ -13,8 +12,8 @@ afterAll(async () => {
 });
 
 beforeEach(() => {
-  execSync("npm run knex migrate:rollback --all");
-  execSync("npm run knex migrate:latest");
+  execSync("npm run knex -- migrate:rollback --all");
+  execSync("npm run knex -- migrate:latest");
 });
 
 test("Cria uma nova transação", async () => {

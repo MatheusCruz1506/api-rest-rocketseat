@@ -3,7 +3,7 @@ import setupKnex from "knex";
 import { env } from "./env/index.js";
 
 export const config: Knex.Config = {
-  client: "sqlite",
+  client: env.DATABASE_CLIENT,
   connection: env.DATABASE_URL,
   useNullAsDefault: true,
   migrations: {
